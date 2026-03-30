@@ -52,7 +52,7 @@ export default function DashboardPage() {
     <div className="space-y-6 animate-fade-in">
       <PageHeader
         title={`Bom dia, ${role === "student" ? "Estudante" : role === "teacher" ? "Professor" : "Administrador"} 👋`}
-        description="Aqui está o resumo do seu dia"
+        description={role === "student" ? "Aqui está o resumo do seu desempenho" : "Aqui está o resumo do seu dia"}
       />
 
       {/* Stats */}
