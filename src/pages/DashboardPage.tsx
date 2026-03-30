@@ -30,12 +30,28 @@ const paymentPie = [
   { name: "Atrasado", value: 10, color: "hsl(0, 72%, 51%)" },
 ];
 
-const recentActivities = [
+const managerActivities = [
   { text: "Novo estudante matriculado — Ana Silva", time: "Há 5 min", icon: Users },
   { text: "Notas de Matemática publicadas", time: "Há 30 min", icon: Star },
   { text: "Pagamento recebido — João Santos", time: "Há 1h", icon: CreditCard },
   { text: "Teste de Física agendado para 15/04", time: "Há 2h", icon: Calendar },
   { text: "3 trabalhos pendentes de avaliação", time: "Há 3h", icon: Clock },
+];
+
+const teacherActivities = [
+  { text: "Trabalho de Ana Silva submetido — Português", time: "Há 10 min", icon: BookOpen },
+  { text: "Notas de Matemática publicadas com sucesso", time: "Há 30 min", icon: Star },
+  { text: "Novo teste de Física criado para 15/04", time: "Há 1h", icon: Calendar },
+  { text: "5 trabalhos pendentes de avaliação", time: "Há 2h", icon: Clock },
+  { text: "Mensagem do Diretor Pedagógico", time: "Há 3h", icon: Users },
+];
+
+const studentActivities = [
+  { text: "Nota de Matemática publicada — 17.5", time: "Há 30 min", icon: Star },
+  { text: "Teste de Física agendado para 15/04", time: "Há 1h", icon: Calendar },
+  { text: "Trabalho de Português aceite", time: "Há 2h", icon: CheckCircle },
+  { text: "Nova mensagem do Prof. Silva", time: "Há 3h", icon: Users },
+  { text: "Prazo de entrega — Biologia (18 Abr)", time: "Há 4h", icon: Clock },
 ];
 
 const upcomingEvents = [
