@@ -143,9 +143,9 @@ export default function DashboardPage() {
 
       {/* Bottom row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <DataCard title="Atividade Recente">
+        <DataCard title={role === "student" ? "A Minha Atividade" : "Atividade Recente"}>
           <div className="space-y-3">
-            {recentActivities.map((a, i) => (
+            {(role === "student" ? studentActivities : role === "teacher" ? teacherActivities : managerActivities).map((a, i) => (
               <div key={i} className="flex items-start gap-3 py-2 border-b border-border last:border-0">
                 <div className="p-2 rounded-lg bg-muted flex-shrink-0">
                   <a.icon className="w-4 h-4 text-muted-foreground" />
