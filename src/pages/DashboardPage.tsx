@@ -171,7 +171,11 @@ export default function DashboardPage() {
           <div>
             <h3 className="font-display font-bold text-primary-foreground text-lg">Sugestão da IA</h3>
             <p className="text-primary-foreground/80 text-sm mt-1">
-              Com base no desempenho recente, recomendamos reforçar a disciplina de Física — a média da turma B caiu 1.3 pontos este mês. Considere agendar uma sessão extra de revisão.
+              {role === "student"
+                ? "Com base nas suas notas recentes, sugerimos dedicar mais tempo a Física — a sua média desceu 0.9 pontos. Experimente rever os exercícios do capítulo 5."
+                : role === "teacher"
+                ? "A turma B apresentou queda de 1.3 pontos em Física este mês. Considere agendar uma sessão extra de revisão e partilhar exercícios complementares com os estudantes."
+                : "Com base no desempenho recente, recomendamos reforçar a disciplina de Física — a média da turma B caiu 1.3 pontos este mês. Considere agendar uma sessão extra de revisão."}
             </p>
           </div>
         </div>
