@@ -30,12 +30,28 @@ const paymentPie = [
   { name: "Atrasado", value: 10, color: "hsl(0, 72%, 51%)" },
 ];
 
-const recentActivities = [
+const managerActivities = [
   { text: "Novo estudante matriculado — Ana Silva", time: "Há 5 min", icon: Users },
   { text: "Notas de Matemática publicadas", time: "Há 30 min", icon: Star },
   { text: "Pagamento recebido — João Santos", time: "Há 1h", icon: CreditCard },
   { text: "Teste de Física agendado para 15/04", time: "Há 2h", icon: Calendar },
   { text: "3 trabalhos pendentes de avaliação", time: "Há 3h", icon: Clock },
+];
+
+const teacherActivities = [
+  { text: "Trabalho de Ana Silva submetido — Português", time: "Há 10 min", icon: BookOpen },
+  { text: "Notas de Matemática publicadas com sucesso", time: "Há 30 min", icon: Star },
+  { text: "Novo teste de Física criado para 15/04", time: "Há 1h", icon: Calendar },
+  { text: "5 trabalhos pendentes de avaliação", time: "Há 2h", icon: Clock },
+  { text: "Mensagem do Diretor Pedagógico", time: "Há 3h", icon: Users },
+];
+
+const studentActivities = [
+  { text: "Nota de Matemática publicada — 17.5", time: "Há 30 min", icon: Star },
+  { text: "Teste de Física agendado para 15/04", time: "Há 1h", icon: Calendar },
+  { text: "Trabalho de Português aceite", time: "Há 2h", icon: CheckCircle },
+  { text: "Nova mensagem do Prof. Silva", time: "Há 3h", icon: Users },
+  { text: "Prazo de entrega — Biologia (18 Abr)", time: "Há 4h", icon: Clock },
 ];
 
 const upcomingEvents = [
@@ -52,7 +68,7 @@ export default function DashboardPage() {
     <div className="space-y-6 animate-fade-in">
       <PageHeader
         title={`Bom dia, ${role === "student" ? "Estudante" : role === "teacher" ? "Professor" : "Administrador"} 👋`}
-        description="Aqui está o resumo do seu dia"
+        description={role === "student" ? "Aqui está o resumo do seu desempenho" : "Aqui está o resumo do seu dia"}
       />
 
       {/* Stats */}
@@ -127,9 +143,9 @@ export default function DashboardPage() {
 
       {/* Bottom row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <DataCard title="Atividade Recente">
+        <DataCard title={role === "student" ? "A Minha Atividade" : "Atividade Recente"}>
           <div className="space-y-3">
-            {recentActivities.map((a, i) => (
+            {(role === "student" ? studentActivities : role === "teacher" ? teacherActivities : managerActivities).map((a, i) => (
               <div key={i} className="flex items-start gap-3 py-2 border-b border-border last:border-0">
                 <div className="p-2 rounded-lg bg-muted flex-shrink-0">
                   <a.icon className="w-4 h-4 text-muted-foreground" />
@@ -171,7 +187,11 @@ export default function DashboardPage() {
           <div>
             <h3 className="font-display font-bold text-primary-foreground text-lg">Sugestão da IA</h3>
             <p className="text-primary-foreground/80 text-sm mt-1">
-              Com base no desempenho recente, recomendamos reforçar a disciplina de Física — a média da turma B caiu 1.3 pontos este mês. Considere agendar uma sessão extra de revisão.
+              {role === "student"
+                ? "Com base nas suas notas recentes, sugerimos dedicar mais tempo a Física — a sua média desceu 0.9 pontos. Experimente rever os exercícios do capítulo 5."
+                : role === "teacher"
+                ? "A turma B apresentou queda de 1.3 pontos em Física este mês. Considere agendar uma sessão extra de revisão e partilhar exercícios complementares com os estudantes."
+                : "Com base no desempenho recente, recomendamos reforçar a disciplina de Física — a média da turma B caiu 1.3 pontos este mês. Considere agendar uma sessão extra de revisão."}
             </p>
           </div>
         </div>
