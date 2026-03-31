@@ -36,7 +36,7 @@ const App = () => (
           <Route path="/classes" element={<AppLayout><PlaceholderPage title="Turmas" description="Gestão de turmas" /></AppLayout>} />
           <Route path="/enrollments" element={<AppLayout><PlaceholderPage title="Matrículas" description="Inscrições e matrículas" /></AppLayout>} />
           <Route path="/grades" element={<AppLayout><GradesPage /></AppLayout>} />
-          <Route path="/attendance" element={<AppLayout><PlaceholderPage title="Presenças" description="Controlo de presenças" /></AppLayout>} />
+          <Route path="/attendance" element={<AppLayout><AttendancePage /></AppLayout>} />
           <Route path="/payments" element={<AppLayout><PaymentsPage /></AppLayout>} />
           <Route path="/exams" element={<AppLayout><ExamsPage /></AppLayout>} />
           <Route path="/assignments" element={<AppLayout><PlaceholderPage title="Trabalhos" description="Submissão e avaliação de trabalhos" /></AppLayout>} />
