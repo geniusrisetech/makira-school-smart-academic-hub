@@ -1,37 +1,99 @@
 import { useLocation, Link } from "react-router-dom";
 import { useAppContext } from "./AppLayout";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
 import {
   LayoutDashboard, Users, GraduationCap, BookOpen, ClipboardList,
   CreditCard, FileText, MessageSquare, BarChart3, Settings,
   BrainCircuit, Calendar, PenTool, Upload, ChevronLeft,
-  ChevronRight, School, UserCog, BookOpenCheck
+  ChevronRight, School, UserCog, BookOpenCheck, ChevronDown
 } from "lucide-react";
 
-const menuItems = [
-  { label: "Dashboard", icon: LayoutDashboard, path: "/", roles: ["student", "teacher", "manager"] },
-  { label: "Estudantes", icon: Users, path: "/students", roles: ["teacher", "manager"] },
-  { label: "Docentes", icon: GraduationCap, path: "/teachers", roles: ["manager"] },
-  { label: "Cursos", icon: BookOpen, path: "/courses", roles: ["manager"] },
-  { label: "Disciplinas", icon: BookOpenCheck, path: "/subjects", roles: ["teacher", "manager"] },
-  { label: "Turmas", icon: School, path: "/classes", roles: ["teacher", "manager"] },
-  { label: "Matrículas", icon: ClipboardList, path: "/enrollments", roles: ["manager"] },
-  { label: "Notas", icon: PenTool, path: "/grades", roles: ["student", "teacher", "manager"] },
-  { label: "Presenças", icon: Calendar, path: "/attendance", roles: ["student", "teacher", "manager"] },
-  { label: "Propinas", icon: CreditCard, path: "/payments", roles: ["student", "manager"] },
-  { label: "Testes Online", icon: FileText, path: "/exams", roles: ["student", "teacher", "manager"] },
-  { label: "Trabalhos", icon: Upload, path: "/assignments", roles: ["student", "teacher", "manager"] },
-  { label: "Assistente IA", icon: BrainCircuit, path: "/ai-assistant", roles: ["student", "teacher"] },
-  { label: "Mensagens", icon: MessageSquare, path: "/messages", roles: ["student", "teacher", "manager"] },
-  { label: "Relatórios", icon: BarChart3, path: "/reports", roles: ["manager"] },
-  { label: "Utilizadores", icon: UserCog, path: "/user-management", roles: ["manager"] },
-  { label: "Configurações", icon: Settings, path: "/settings", roles: ["student", "teacher", "manager"] },
+interface MenuItem {
+  label: string;
+  icon: any;
+  path: string;
+  roles: string[];
+}
+
+interface MenuGroup {
+  label: string;
+  items: MenuItem[];
+}
+
+const menuGroups: MenuGroup[] = [
+  {
+    label: "Principal",
+    items: [
+      { label: "Dashboard", icon: LayoutDashboard, path: "/", roles: ["student", "teacher", "manager"] },
+    ],
+  },
+  {
+    label: "Gestão Académica",
+    items: [
+      { label: "Estudantes", icon: Users, path: "/students", roles: ["teacher", "manager"] },
+      { label: "Docentes", icon: GraduationCap, path: "/teachers", roles: ["manager"] },
+      { label: "Cursos", icon: BookOpen, path: "/courses", roles: ["manager"] },
+      { label: "Disciplinas", icon: BookOpenCheck, path: "/subjects", roles: ["teacher", "manager"] },
+      { label: "Turmas", icon: School, path: "/classes", roles: ["teacher", "manager"] },
+      { label: "Matrículas", icon: ClipboardList, path: "/enrollments", roles: ["manager"] },
+    ],
+  },
+  {
+    label: "Avaliações",
+    items: [
+      { label: "Notas", icon: PenTool, path: "/grades", roles: ["student", "teacher", "manager"] },
+      { label: "Presenças", icon: Calendar, path: "/attendance", roles: ["student", "teacher", "manager"] },
+      { label: "Testes Online", icon: FileText, path: "/exams", roles: ["student", "teacher", "manager"] },
+      { label: "Trabalhos", icon: Upload, path: "/assignments", roles: ["student", "teacher", "manager"] },
+    ],
+  },
+  {
+    label: "Financeiro",
+    items: [
+      { label: "Propinas", icon: CreditCard, path: "/payments", roles: ["student", "manager"] },
+    ],
+  },
+  {
+    label: "Ferramentas",
+    items: [
+      { label: "Assistente IA", icon: BrainCircuit, path: "/ai-assistant", roles: ["student", "teacher"] },
+      { label: "Mensagens", icon: MessageSquare, path: "/messages", roles: ["student", "teacher", "manager"] },
+      { label: "Relatórios", icon: BarChart3, path: "/reports", roles: ["manager"] },
+    ],
+  },
+  {
+    label: "Sistema",
+    items: [
+      { label: "Utilizadores", icon: UserCog, path: "/user-management", roles: ["manager"] },
+      { label: "Configurações", icon: Settings, path: "/settings", roles: ["student", "teacher", "manager"] },
+    ],
+  },
 ];
 
 export function AppSidebar() {
   const { role, sidebarOpen, setSidebarOpen } = useAppContext();
   const location = useLocation();
-  const filtered = menuItems.filter((item) => item.roles.includes(role));
+
+  // Filter groups to only show items the role can access, and remove empty groups
+  const filteredGroups = menuGroups
+    .map((group) => ({
+      ...group,
+      items: group.items.filter((item) => item.roles.includes(role)),
+    }))
+    .filter((group) => group.items.length > 0);
+
+  // Track which groups are collapsed (all open by default)
+  const [collapsedGroups, setCollapsedGroups] = useState<Set<string>>(new Set());
+
+  const toggleGroup = (label: string) => {
+    setCollapsedGroups((prev) => {
+      const next = new Set(prev);
+      if (next.has(label)) next.delete(label);
+      else next.add(label);
+      return next;
+    });
+  };
 
   return (
     <>
@@ -63,26 +125,58 @@ export function AppSidebar() {
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 py-4 px-2 overflow-y-auto space-y-1">
-          {filtered.map((item) => {
-            const active = location.pathname === item.path;
+        <nav className="flex-1 py-3 px-2 overflow-y-auto space-y-1">
+          {filteredGroups.map((group) => {
+            const isCollapsed = collapsedGroups.has(group.label);
+            const hasActiveItem = group.items.some((item) => location.pathname === item.path);
+
             return (
-              <Link
-                key={item.path}
-                to={item.path}
-                onClick={() => {
-                  if (window.innerWidth < 1024) setSidebarOpen(false);
-                }}
-                className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200",
-                  active
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-card"
-                    : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+              <div key={group.label} className="mb-1">
+                {/* Group header — only show label when sidebar is open */}
+                {sidebarOpen ? (
+                  <button
+                    onClick={() => toggleGroup(group.label)}
+                    className="w-full flex items-center justify-between px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/60 hover:text-muted-foreground transition-colors"
+                  >
+                    <span>{group.label}</span>
+                    <ChevronDown
+                      className={cn(
+                        "w-3.5 h-3.5 transition-transform duration-200",
+                        isCollapsed && "-rotate-90"
+                      )}
+                    />
+                  </button>
+                ) : (
+                  <div className="h-px bg-sidebar-border mx-2 my-2" />
                 )}
-              >
-                <item.icon className={cn("w-5 h-5 flex-shrink-0", active && "text-primary")} />
-                {sidebarOpen && <span className="whitespace-nowrap">{item.label}</span>}
-              </Link>
+
+                {/* Group items */}
+                {(!isCollapsed || !sidebarOpen) && (
+                  <div className="space-y-0.5">
+                    {group.items.map((item) => {
+                      const active = location.pathname === item.path;
+                      return (
+                        <Link
+                          key={item.path}
+                          to={item.path}
+                          onClick={() => {
+                            if (window.innerWidth < 1024) setSidebarOpen(false);
+                          }}
+                          className={cn(
+                            "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+                            active
+                              ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-card"
+                              : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+                          )}
+                        >
+                          <item.icon className={cn("w-4.5 h-4.5 flex-shrink-0", active && "text-primary")} />
+                          {sidebarOpen && <span className="whitespace-nowrap">{item.label}</span>}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             );
           })}
         </nav>
