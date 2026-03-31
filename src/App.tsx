@@ -11,6 +11,7 @@ import CoursesPage from "@/pages/CoursesPage";
 import GradesPage from "@/pages/GradesPage";
 import PaymentsPage from "@/pages/PaymentsPage";
 import ExamsPage from "@/pages/ExamsPage";
+import AttendancePage from "@/pages/AttendancePage";
 import AIAssistantPage from "@/pages/AIAssistantPage";
 import MessagesPage from "@/pages/MessagesPage";
 import ReportsPage from "@/pages/ReportsPage";
