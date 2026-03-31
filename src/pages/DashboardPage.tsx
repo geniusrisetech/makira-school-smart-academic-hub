@@ -61,7 +61,7 @@ const upcomingEvents = [
   { title: "Início do 2º Semestre", date: "20 Abr", type: "event" },
 ];
 
-export default function DashboardPage() {
+export default function DashboardPage() { // refreshed
   const { role } = useAppContext();
 
   return (
