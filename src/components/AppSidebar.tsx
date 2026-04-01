@@ -26,6 +26,7 @@ const menuGroups: MenuGroup[] = [
     label: "Principal",
     items: [
       { label: "Dashboard", icon: LayoutDashboard, path: "/", roles: ["student", "teacher", "manager"] },
+      { label: "Calendário", icon: Calendar, path: "/calendar", roles: ["student", "teacher", "manager"] },
     ],
   },
   {
