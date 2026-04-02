@@ -1,6 +1,6 @@
-import { PageHeader } from "@/components/PageComponents";
+import { PageHeader, DataCard } from "@/components/PageComponents";
 import { useState } from "react";
-import { Calendar, Clock, MapPin, BookOpen, GraduationCap, Plus, ChevronLeft, ChevronRight } from "lucide-react";
+import { Calendar, Clock, MapPin, BookOpen, GraduationCap, Plus, ChevronLeft, ChevronRight, Users, Eye } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAppContext } from "@/components/AppLayout";
 
@@ -17,51 +17,51 @@ const calendarEvents = [
 ];
 
 const teacherSchedule = [
-  { day: "Segunda", classes: [
-    { time: "07:30-09:10", subject: "Programação I", class: "Turma A - 1º Ano", room: "Lab 1", students: 35 },
-    { time: "09:20-11:00", subject: "Programação I", class: "Turma B - 1º Ano", room: "Lab 1", students: 28 },
-    { time: "14:00-15:40", subject: "Programação II", class: "Turma A - 2º Ano", room: "Lab 2", students: 32 },
+  { day: "Segunda", short: "SEG", classes: [
+    { time: "07:30-09:10", subject: "Programação I", class: "Turma A - 1º Ano", room: "Lab 1", students: 35, color: "bg-primary/10 border-primary/30 text-primary" },
+    { time: "09:20-11:00", subject: "Programação I", class: "Turma B - 1º Ano", room: "Lab 1", students: 28, color: "bg-secondary/10 border-secondary/30 text-secondary" },
+    { time: "14:00-15:40", subject: "Programação II", class: "Turma A - 2º Ano", room: "Lab 2", students: 32, color: "bg-info/10 border-info/30 text-info" },
   ]},
-  { day: "Terça", classes: [
-    { time: "07:30-09:10", subject: "Programação I", class: "Turma A - 1º Ano", room: "Lab 1", students: 35 },
-    { time: "11:10-12:50", subject: "Base de Dados", class: "Turma A - 2º Ano", room: "Sala 205", students: 30 },
+  { day: "Terça", short: "TER", classes: [
+    { time: "07:30-09:10", subject: "Programação I", class: "Turma A - 1º Ano", room: "Lab 1", students: 35, color: "bg-primary/10 border-primary/30 text-primary" },
+    { time: "11:10-12:50", subject: "Base de Dados", class: "Turma A - 2º Ano", room: "Sala 205", students: 30, color: "bg-warning/10 border-warning/30 text-warning" },
   ]},
-  { day: "Quarta", classes: [
-    { time: "09:20-11:00", subject: "Programação II", class: "Turma A - 2º Ano", room: "Lab 2", students: 32 },
-    { time: "14:00-15:40", subject: "Base de Dados", class: "Turma A - 2º Ano", room: "Lab 3", students: 30 },
+  { day: "Quarta", short: "QUA", classes: [
+    { time: "09:20-11:00", subject: "Programação II", class: "Turma A - 2º Ano", room: "Lab 2", students: 32, color: "bg-info/10 border-info/30 text-info" },
+    { time: "14:00-15:40", subject: "Base de Dados", class: "Turma A - 2º Ano", room: "Lab 3", students: 30, color: "bg-warning/10 border-warning/30 text-warning" },
   ]},
-  { day: "Quinta", classes: [
-    { time: "07:30-09:10", subject: "Programação I", class: "Turma B - 1º Ano", room: "Lab 1", students: 28 },
-    { time: "09:20-11:00", subject: "Programação I", class: "Turma A - 1º Ano", room: "Lab 1", students: 35 },
+  { day: "Quinta", short: "QUI", classes: [
+    { time: "07:30-09:10", subject: "Programação I", class: "Turma B - 1º Ano", room: "Lab 1", students: 28, color: "bg-secondary/10 border-secondary/30 text-secondary" },
+    { time: "09:20-11:00", subject: "Programação I", class: "Turma A - 1º Ano", room: "Lab 1", students: 35, color: "bg-primary/10 border-primary/30 text-primary" },
   ]},
-  { day: "Sexta", classes: [
-    { time: "07:30-09:10", subject: "Base de Dados", class: "Turma A - 2º Ano", room: "Lab 3", students: 30 },
-    { time: "11:10-12:50", subject: "Programação II", class: "Turma A - 2º Ano", room: "Lab 2", students: 32 },
+  { day: "Sexta", short: "SEX", classes: [
+    { time: "07:30-09:10", subject: "Base de Dados", class: "Turma A - 2º Ano", room: "Lab 3", students: 30, color: "bg-warning/10 border-warning/30 text-warning" },
+    { time: "11:10-12:50", subject: "Programação II", class: "Turma A - 2º Ano", room: "Lab 2", students: 32, color: "bg-info/10 border-info/30 text-info" },
   ]},
 ];
 
 const studentSchedule = [
-  { day: "Segunda", classes: [
-    { time: "07:30-09:10", subject: "Programação I", teacher: "Prof. João Silva", room: "Lab 1" },
-    { time: "09:20-11:00", subject: "Álgebra Linear", teacher: "Prof. Ana Costa", room: "Sala 101" },
-    { time: "11:10-12:50", subject: "Cálculo I", teacher: "Prof. Ana Costa", room: "Sala 102" },
+  { day: "Segunda", short: "SEG", classes: [
+    { time: "07:30-09:10", subject: "Programação I", teacher: "Prof. João Silva", room: "Lab 1", color: "bg-primary/10 border-primary/30 text-primary" },
+    { time: "09:20-11:00", subject: "Álgebra Linear", teacher: "Prof. Ana Costa", room: "Sala 101", color: "bg-secondary/10 border-secondary/30 text-secondary" },
+    { time: "11:10-12:50", subject: "Cálculo I", teacher: "Prof. Ana Costa", room: "Sala 102", color: "bg-info/10 border-info/30 text-info" },
   ]},
-  { day: "Terça", classes: [
-    { time: "07:30-09:10", subject: "Programação I", teacher: "Prof. João Silva", room: "Lab 1" },
-    { time: "09:20-11:00", subject: "Inglês Técnico", teacher: "Prof. Lisa Brown", room: "Sala 110" },
+  { day: "Terça", short: "TER", classes: [
+    { time: "07:30-09:10", subject: "Programação I", teacher: "Prof. João Silva", room: "Lab 1", color: "bg-primary/10 border-primary/30 text-primary" },
+    { time: "09:20-11:00", subject: "Inglês Técnico", teacher: "Prof. Lisa Brown", room: "Sala 110", color: "bg-warning/10 border-warning/30 text-warning" },
   ]},
-  { day: "Quarta", classes: [
-    { time: "07:30-09:10", subject: "Álgebra Linear", teacher: "Prof. Ana Costa", room: "Sala 101" },
-    { time: "09:20-11:00", subject: "Cálculo I", teacher: "Prof. Ana Costa", room: "Sala 102" },
-    { time: "14:00-15:40", subject: "Física I", teacher: "Prof. Carlos Mendes", room: "Lab 2" },
+  { day: "Quarta", short: "QUA", classes: [
+    { time: "07:30-09:10", subject: "Álgebra Linear", teacher: "Prof. Ana Costa", room: "Sala 101", color: "bg-secondary/10 border-secondary/30 text-secondary" },
+    { time: "09:20-11:00", subject: "Cálculo I", teacher: "Prof. Ana Costa", room: "Sala 102", color: "bg-info/10 border-info/30 text-info" },
+    { time: "14:00-15:40", subject: "Física I", teacher: "Prof. Carlos Mendes", room: "Lab 2", color: "bg-success/10 border-success/30 text-success" },
   ]},
-  { day: "Quinta", classes: [
-    { time: "07:30-09:10", subject: "Programação I", teacher: "Prof. João Silva", room: "Lab 1" },
-    { time: "09:20-11:00", subject: "Física I", teacher: "Prof. Carlos Mendes", room: "Lab 2" },
+  { day: "Quinta", short: "QUI", classes: [
+    { time: "07:30-09:10", subject: "Programação I", teacher: "Prof. João Silva", room: "Lab 1", color: "bg-primary/10 border-primary/30 text-primary" },
+    { time: "09:20-11:00", subject: "Física I", teacher: "Prof. Carlos Mendes", room: "Lab 2", color: "bg-success/10 border-success/30 text-success" },
   ]},
-  { day: "Sexta", classes: [
-    { time: "07:30-09:10", subject: "Cálculo I", teacher: "Prof. Ana Costa", room: "Sala 102" },
-    { time: "09:20-11:00", subject: "Inglês Técnico", teacher: "Prof. Lisa Brown", room: "Sala 110" },
+  { day: "Sexta", short: "SEX", classes: [
+    { time: "07:30-09:10", subject: "Cálculo I", teacher: "Prof. Ana Costa", room: "Sala 102", color: "bg-info/10 border-info/30 text-info" },
+    { time: "09:20-11:00", subject: "Inglês Técnico", teacher: "Prof. Lisa Brown", room: "Sala 110", color: "bg-warning/10 border-warning/30 text-warning" },
   ]},
 ];
 
@@ -71,148 +71,303 @@ const typeColor: Record<string, string> = {
   exam: "bg-warning/10 text-warning border-warning/20",
   holiday: "bg-success/10 text-success border-success/20",
 };
+const typeDot: Record<string, string> = {
+  academic: "bg-primary",
+  enrollment: "bg-info",
+  exam: "bg-warning",
+  holiday: "bg-success",
+};
 const typeLabel: Record<string, string> = { academic: "Académico", enrollment: "Matrículas", exam: "Avaliações", holiday: "Férias" };
 
 const months = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+const weekDays = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+
+function getDaysInMonth(month: number, year: number) {
+  return new Date(year, month + 1, 0).getDate();
+}
+
+function getFirstDayOfMonth(month: number, year: number) {
+  return new Date(year, month, 1).getDay();
+}
 
 export default function AcademicCalendarPage() {
   const { role } = useAppContext();
   const [currentMonth, setCurrentMonth] = useState(3); // April
+  const [selectedDay, setSelectedDay] = useState<number | null>(null);
+  const year = 2025;
 
   const schedule = role === "teacher" ? teacherSchedule : studentSchedule;
 
+  const daysInMonth = getDaysInMonth(currentMonth, year);
+  const firstDay = getFirstDayOfMonth(currentMonth, year);
+
+  // Get events for a specific day
+  const getEventsForDay = (day: number) => {
+    const dateStr = `${year}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    return calendarEvents.filter((e) => {
+      const start = e.date;
+      const end = e.end || e.date;
+      return dateStr >= start && dateStr <= end;
+    });
+  };
+
+  const monthEvents = calendarEvents.filter((e) => new Date(e.date).getMonth() === currentMonth);
+
+  // Build calendar grid
+  const calendarDays: (number | null)[] = [];
+  for (let i = 0; i < firstDay; i++) calendarDays.push(null);
+  for (let d = 1; d <= daysInMonth; d++) calendarDays.push(d);
+
+  const today = new Date();
+  const isToday = (day: number) => today.getDate() === day && today.getMonth() === currentMonth && today.getFullYear() === year;
+
   return (
-    <div className="space-y-6 animate-fade-in">
-      <PageHeader title="Calendário Académico" description={role === "teacher" ? "As suas aulas, horários e eventos académicos" : role === "student" ? "O seu horário e eventos do ano lectivo" : "Gestão do calendário académico institucional"}>
+    <div className="space-y-4 md:space-y-6 animate-fade-in">
+      <PageHeader title="Calendário Académico" description={role === "teacher" ? "Aulas, horários e eventos" : role === "student" ? "Horário e eventos do ano lectivo" : "Gestão do calendário institucional"}>
         {role === "manager" && (
-          <button className="px-4 py-2 rounded-lg gradient-primary text-primary-foreground text-sm font-medium flex items-center gap-2 shadow-elevated">
+          <button className="px-4 py-2 rounded-xl gradient-primary text-primary-foreground text-sm font-medium flex items-center gap-2 shadow-glow hover:shadow-elevated transition-all">
             <Plus className="w-4 h-4" /> Novo Evento
           </button>
         )}
       </PageHeader>
 
-      <Tabs defaultValue="schedule">
-        <TabsList className="bg-card border border-border">
-          <TabsTrigger value="schedule"><Clock className="w-4 h-4 mr-1.5" />Meu Horário</TabsTrigger>
-          <TabsTrigger value="calendar"><Calendar className="w-4 h-4 mr-1.5" />Calendário Anual</TabsTrigger>
+      <Tabs defaultValue="calendar" className="space-y-4">
+        <TabsList className="bg-card border border-border rounded-xl p-1 h-auto">
+          <TabsTrigger value="calendar" className="rounded-lg data-[state=active]:shadow-sm text-xs md:text-sm"><Calendar className="w-4 h-4 mr-1.5" />Calendário</TabsTrigger>
+          <TabsTrigger value="schedule" className="rounded-lg data-[state=active]:shadow-sm text-xs md:text-sm"><Clock className="w-4 h-4 mr-1.5" />Meu Horário</TabsTrigger>
+          <TabsTrigger value="events" className="rounded-lg data-[state=active]:shadow-sm text-xs md:text-sm"><Eye className="w-4 h-4 mr-1.5" />Eventos</TabsTrigger>
         </TabsList>
 
+        {/* CALENDAR GRID TAB */}
+        <TabsContent value="calendar" className="space-y-4">
+          <div className="bg-card border border-border rounded-2xl shadow-card overflow-hidden">
+            {/* Month navigation */}
+            <div className="flex items-center justify-between p-4 border-b border-border">
+              <button onClick={() => setCurrentMonth((p) => Math.max(0, p - 1))} className="p-2 rounded-xl hover:bg-muted transition-colors">
+                <ChevronLeft className="w-5 h-5 text-foreground" />
+              </button>
+              <div className="text-center">
+                <h3 className="font-display font-bold text-lg text-foreground">{months[currentMonth]}</h3>
+                <p className="text-xs text-muted-foreground">{year}</p>
+              </div>
+              <button onClick={() => setCurrentMonth((p) => Math.min(11, p + 1))} className="p-2 rounded-xl hover:bg-muted transition-colors">
+                <ChevronRight className="w-5 h-5 text-foreground" />
+              </button>
+            </div>
+
+            {/* Week day headers */}
+            <div className="grid grid-cols-7 border-b border-border">
+              {weekDays.map((d) => (
+                <div key={d} className="text-center py-2.5 text-[11px] font-semibold text-muted-foreground uppercase tracking-wide">
+                  {d}
+                </div>
+              ))}
+            </div>
+
+            {/* Calendar grid */}
+            <div className="grid grid-cols-7">
+              {calendarDays.map((day, idx) => {
+                const events = day ? getEventsForDay(day) : [];
+                const hasEvents = events.length > 0;
+                const selected = selectedDay === day;
+
+                return (
+                  <div
+                    key={idx}
+                    onClick={() => day && setSelectedDay(day === selectedDay ? null : day)}
+                    className={`min-h-[60px] md:min-h-[80px] p-1 md:p-1.5 border-r border-b border-border last:border-r-0 transition-colors cursor-pointer ${
+                      day ? 'hover:bg-muted/50' : ''
+                    } ${selected ? 'bg-accent' : ''}`}
+                  >
+                    {day && (
+                      <>
+                        <div className="flex justify-center md:justify-start">
+                          <span className={`text-xs md:text-sm font-medium w-6 h-6 md:w-7 md:h-7 flex items-center justify-center rounded-full ${
+                            isToday(day) ? 'bg-primary text-primary-foreground font-bold' : 'text-foreground'
+                          }`}>
+                            {day}
+                          </span>
+                        </div>
+                        {hasEvents && (
+                          <div className="mt-0.5 space-y-0.5 hidden md:block">
+                            {events.slice(0, 2).map((e, i) => (
+                              <div key={i} className={`text-[9px] font-medium px-1 py-0.5 rounded truncate border ${typeColor[e.type]}`}>
+                                {e.title}
+                              </div>
+                            ))}
+                            {events.length > 2 && (
+                              <span className="text-[9px] text-muted-foreground">+{events.length - 2} mais</span>
+                            )}
+                          </div>
+                        )}
+                        {hasEvents && (
+                          <div className="flex gap-0.5 justify-center mt-1 md:hidden">
+                            {events.slice(0, 3).map((e, i) => (
+                              <span key={i} className={`w-1.5 h-1.5 rounded-full ${typeDot[e.type]}`} />
+                            ))}
+                          </div>
+                        )}
+                      </>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Selected day events */}
+            {selectedDay && (
+              <div className="p-4 border-t border-border bg-muted/30">
+                <h4 className="font-display font-semibold text-sm text-foreground mb-2">
+                  {selectedDay} de {months[currentMonth]}
+                </h4>
+                {getEventsForDay(selectedDay).length > 0 ? (
+                  <div className="space-y-2">
+                    {getEventsForDay(selectedDay).map((e) => (
+                      <div key={e.id} className={`p-3 rounded-xl border ${typeColor[e.type]}`}>
+                        <div className="flex items-center gap-2">
+                          <span className={`w-2 h-2 rounded-full ${typeDot[e.type]}`} />
+                          <span className="text-[10px] font-semibold uppercase tracking-wider">{typeLabel[e.type]}</span>
+                        </div>
+                        <p className="font-medium text-foreground text-sm mt-1">{e.title}</p>
+                        <p className="text-xs text-muted-foreground">{e.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-muted-foreground">Sem eventos neste dia</p>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Legend */}
+          <div className="flex flex-wrap gap-3 px-1">
+            {Object.entries(typeLabel).map(([key, label]) => (
+              <div key={key} className="flex items-center gap-1.5">
+                <span className={`w-2.5 h-2.5 rounded-full ${typeDot[key]}`} />
+                <span className="text-xs text-muted-foreground">{label}</span>
+              </div>
+            ))}
+          </div>
+        </TabsContent>
+
+        {/* SCHEDULE TAB */}
         <TabsContent value="schedule" className="space-y-4">
-          <div className="grid gap-4 lg:grid-cols-5">
+          {/* Mobile: vertical cards */}
+          <div className="block lg:hidden space-y-3">
             {schedule.map((day) => (
-              <div key={day.day} className="bg-card border border-border rounded-xl overflow-hidden shadow-card">
-                <div className="gradient-primary p-3">
-                  <h3 className="font-display font-semibold text-primary-foreground text-sm text-center">{day.day}</h3>
+              <div key={day.day} className="bg-card border border-border rounded-2xl overflow-hidden shadow-card">
+                <div className="gradient-primary px-4 py-2.5 flex items-center justify-between">
+                  <h3 className="font-display font-semibold text-primary-foreground text-sm">{day.day}</h3>
+                  <span className="text-primary-foreground/70 text-xs">{day.classes.length} aulas</span>
                 </div>
                 <div className="p-3 space-y-2">
                   {day.classes.map((c, j) => (
-                    <div key={j} className="p-3 rounded-lg bg-muted/50 border border-border hover:shadow-card transition-all">
-                      <p className="text-[10px] font-bold text-primary mb-1">{c.time}</p>
-                      <p className="text-xs font-semibold text-foreground">{c.subject}</p>
-                      {"teacher" in c ? (
-                        <>
-                          <p className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1"><GraduationCap className="w-3 h-3" />{c.teacher}</p>
-                          <p className="text-[10px] text-muted-foreground flex items-center gap-1"><MapPin className="w-3 h-3" />{c.room}</p>
-                        </>
+                    <div key={j} className={`p-3 rounded-xl border ${c.color} transition-all hover:shadow-sm`}>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-bold">{c.time}</span>
+                        <span className="text-[10px] flex items-center gap-1"><MapPin className="w-3 h-3" />{c.room}</span>
+                      </div>
+                      <p className="text-sm font-semibold text-foreground mt-1">{c.subject}</p>
+                      {"teacher" in c && !("students" in c) ? (
+                        <p className="text-[11px] text-muted-foreground flex items-center gap-1 mt-0.5"><GraduationCap className="w-3 h-3" />{(c as any).teacher}</p>
                       ) : (
-                        <>
-                          <p className="text-[10px] text-muted-foreground mt-1">{(c as any).class}</p>
-                          <div className="flex items-center justify-between mt-1">
-                            <span className="text-[10px] text-muted-foreground flex items-center gap-1"><MapPin className="w-3 h-3" />{c.room}</span>
-                            {"students" in c && <span className="text-[10px] text-muted-foreground">{(c as any).students} alunos</span>}
-                          </div>
-                        </>
+                        <div className="flex items-center justify-between mt-0.5">
+                          <p className="text-[11px] text-muted-foreground">{(c as any).class}</p>
+                          {"students" in c && <span className="text-[10px] text-muted-foreground flex items-center gap-1"><Users className="w-3 h-3" />{(c as any).students}</span>}
+                        </div>
                       )}
                     </div>
                   ))}
-                  {day.classes.length === 0 && <p className="text-xs text-muted-foreground text-center py-4">Sem aulas</p>}
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Summary stats */}
-          <div className="grid gap-3 sm:grid-cols-3">
-            {role === "teacher" ? (
-              <>
-                <div className="bg-card border border-border rounded-xl p-4 shadow-card text-center">
-                  <p className="text-2xl font-display font-bold text-foreground">12</p>
-                  <p className="text-xs text-muted-foreground">Aulas por semana</p>
+          {/* Desktop: grid */}
+          <div className="hidden lg:grid lg:grid-cols-5 gap-3">
+            {schedule.map((day) => (
+              <div key={day.day} className="bg-card border border-border rounded-2xl overflow-hidden shadow-card">
+                <div className="gradient-primary p-3 text-center">
+                  <h3 className="font-display font-bold text-primary-foreground text-sm">{day.short}</h3>
+                  <p className="text-primary-foreground/60 text-[10px]">{day.classes.length} aulas</p>
                 </div>
-                <div className="bg-card border border-border rounded-xl p-4 shadow-card text-center">
-                  <p className="text-2xl font-display font-bold text-foreground">4</p>
-                  <p className="text-xs text-muted-foreground">Disciplinas</p>
+                <div className="p-2 space-y-1.5">
+                  {day.classes.map((c, j) => (
+                    <div key={j} className={`p-2.5 rounded-xl border ${c.color} transition-all hover:shadow-sm`}>
+                      <p className="text-[10px] font-bold">{c.time}</p>
+                      <p className="text-xs font-semibold text-foreground mt-0.5">{c.subject}</p>
+                      {"teacher" in c && !("students" in c) ? (
+                        <p className="text-[9px] text-muted-foreground mt-0.5">{(c as any).teacher}</p>
+                      ) : (
+                        <p className="text-[9px] text-muted-foreground mt-0.5">{(c as any).class}</p>
+                      )}
+                      <div className="flex items-center gap-1 mt-1">
+                        <MapPin className="w-2.5 h-2.5 text-muted-foreground" />
+                        <span className="text-[9px] text-muted-foreground">{c.room}</span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <div className="bg-card border border-border rounded-xl p-4 shadow-card text-center">
-                  <p className="text-2xl font-display font-bold text-foreground">125</p>
-                  <p className="text-xs text-muted-foreground">Total de alunos</p>
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="bg-card border border-border rounded-xl p-4 shadow-card text-center">
-                  <p className="text-2xl font-display font-bold text-foreground">12</p>
-                  <p className="text-xs text-muted-foreground">Aulas por semana</p>
-                </div>
-                <div className="bg-card border border-border rounded-xl p-4 shadow-card text-center">
-                  <p className="text-2xl font-display font-bold text-foreground">5</p>
-                  <p className="text-xs text-muted-foreground">Disciplinas</p>
-                </div>
-                <div className="bg-card border border-border rounded-xl p-4 shadow-card text-center">
-                  <p className="text-2xl font-display font-bold text-foreground">30h</p>
-                  <p className="text-xs text-muted-foreground">Horas semanais</p>
-                </div>
-              </>
-            )}
+              </div>
+            ))}
+          </div>
+
+          {/* Stats */}
+          <div className="grid gap-3 grid-cols-3">
+            <div className="bg-card border border-border rounded-2xl p-4 shadow-card text-center">
+              <p className="text-xl md:text-2xl font-display font-bold text-foreground">{role === "teacher" ? "12" : "12"}</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">Aulas/semana</p>
+            </div>
+            <div className="bg-card border border-border rounded-2xl p-4 shadow-card text-center">
+              <p className="text-xl md:text-2xl font-display font-bold text-foreground">{role === "teacher" ? "4" : "5"}</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">Disciplinas</p>
+            </div>
+            <div className="bg-card border border-border rounded-2xl p-4 shadow-card text-center">
+              <p className="text-xl md:text-2xl font-display font-bold text-foreground">{role === "teacher" ? "125" : "30h"}</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">{role === "teacher" ? "Total alunos" : "Horas/semana"}</p>
+            </div>
           </div>
         </TabsContent>
 
-        <TabsContent value="calendar" className="space-y-4">
-          {/* Month nav */}
-          <div className="flex items-center justify-between bg-card border border-border rounded-xl p-4 shadow-card">
-            <button onClick={() => setCurrentMonth((p) => Math.max(0, p - 1))} className="p-2 rounded-lg hover:bg-muted transition-colors"><ChevronLeft className="w-5 h-5 text-foreground" /></button>
-            <h3 className="font-display font-bold text-lg text-foreground">{months[currentMonth]} 2025</h3>
-            <button onClick={() => setCurrentMonth((p) => Math.min(11, p + 1))} className="p-2 rounded-lg hover:bg-muted transition-colors"><ChevronRight className="w-5 h-5 text-foreground" /></button>
-          </div>
-
-          {/* Events for current month */}
-          <div className="space-y-3">
-            {calendarEvents
-              .filter((e) => new Date(e.date).getMonth() === currentMonth)
-              .map((e) => (
-                <div key={e.id} className={`border rounded-xl p-4 shadow-card ${typeColor[e.type]}`}>
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider">{typeLabel[e.type]}</span>
-                      <h4 className="font-display font-semibold text-foreground mt-1">{e.title}</h4>
-                      <p className="text-xs text-muted-foreground mt-0.5">{e.description}</p>
+        {/* EVENTS LIST TAB */}
+        <TabsContent value="events" className="space-y-4">
+          {/* Full year timeline */}
+          <div className="bg-card border border-border rounded-2xl shadow-card overflow-hidden">
+            <div className="p-4 border-b border-border">
+              <h3 className="font-display font-bold text-foreground">Eventos do Ano Lectivo 2025</h3>
+              <p className="text-xs text-muted-foreground mt-0.5">Todos os eventos académicos programados</p>
+            </div>
+            <div className="divide-y divide-border">
+              {calendarEvents.map((e, i) => {
+                const date = new Date(e.date);
+                return (
+                  <div key={e.id} className="flex items-stretch gap-0 hover:bg-muted/30 transition-colors">
+                    {/* Date column */}
+                    <div className="w-20 md:w-24 flex-shrink-0 p-3 md:p-4 flex flex-col items-center justify-center border-r border-border">
+                      <span className="text-lg md:text-xl font-display font-bold text-foreground">{date.getDate()}</span>
+                      <span className="text-[10px] text-muted-foreground uppercase font-medium">{months[date.getMonth()].slice(0, 3)}</span>
                     </div>
-                    <div className="text-right flex-shrink-0">
-                      <p className="text-xs font-semibold text-foreground">{e.date}</p>
-                      {e.end && <p className="text-[10px] text-muted-foreground">até {e.end}</p>}
+
+                    {/* Content */}
+                    <div className="flex-1 p-3 md:p-4">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className={`w-2 h-2 rounded-full ${typeDot[e.type]}`} />
+                        <span className={`text-[10px] font-semibold uppercase tracking-wider ${typeColor[e.type].split(' ')[1]}`}>
+                          {typeLabel[e.type]}
+                        </span>
+                      </div>
+                      <h4 className="text-sm font-semibold text-foreground">{e.title}</h4>
+                      <p className="text-xs text-muted-foreground mt-0.5">{e.description}</p>
+                      {e.end && (
+                        <p className="text-[10px] text-muted-foreground mt-1 flex items-center gap-1">
+                          <Clock className="w-3 h-3" /> Até {new Date(e.end).getDate()} de {months[new Date(e.end).getMonth()]}
+                        </p>
+                      )}
                     </div>
                   </div>
-                </div>
-              ))}
-            {calendarEvents.filter((e) => new Date(e.date).getMonth() === currentMonth).length === 0 && (
-              <div className="bg-card border border-border rounded-xl p-8 text-center shadow-card">
-                <Calendar className="w-10 h-10 text-muted-foreground mx-auto mb-2" />
-                <p className="text-sm text-muted-foreground">Sem eventos neste mês</p>
-              </div>
-            )}
-          </div>
-
-          {/* Full year overview */}
-          <div className="bg-card border border-border rounded-xl p-5 shadow-card">
-            <h3 className="font-display font-semibold text-foreground mb-4">Visão Anual</h3>
-            <div className="space-y-2">
-              {calendarEvents.map((e) => (
-                <div key={e.id} className="flex items-center gap-3 text-sm">
-                  <span className={`w-2 h-2 rounded-full flex-shrink-0 ${e.type === "academic" ? "bg-primary" : e.type === "exam" ? "bg-warning" : e.type === "holiday" ? "bg-success" : "bg-info"}`} />
-                  <span className="text-xs text-muted-foreground w-24 flex-shrink-0">{e.date}</span>
-                  <span className="text-xs font-medium text-foreground">{e.title}</span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </TabsContent>
