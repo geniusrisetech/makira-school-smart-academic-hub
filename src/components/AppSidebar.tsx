@@ -7,7 +7,7 @@ import {
   CreditCard, MessageSquare, BarChart3, Settings,
   BrainCircuit, Calendar, PenTool, Upload, ChevronLeft,
   ChevronRight, School, UserCog, BookOpenCheck, ChevronDown,
-  FileText, Clock
+  FileText, Clock, Zap
 } from "lucide-react";
 
 interface MenuItem {
@@ -66,7 +66,7 @@ const menuGroups: MenuGroup[] = [
     label: "Ferramentas",
     icon: BrainCircuit,
     items: [
-      { label: "Assistente IA", icon: BrainCircuit, path: "/ai-assistant", roles: ["student", "teacher"] },
+      { label: "Assistente IA", icon: BrainCircuit, path: "/ai-assistant", roles: ["student", "teacher"], badge: "IA" },
       { label: "Mensagens", icon: MessageSquare, path: "/messages", roles: ["student", "teacher", "manager"] },
       { label: "Relatórios", icon: BarChart3, path: "/reports", roles: ["manager"] },
     ],
@@ -108,53 +108,51 @@ export function AppSidebar() {
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-foreground/30 z-30 lg:hidden glass"
+          className="fixed inset-0 bg-foreground/40 z-30 lg:hidden glass"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       <aside
         className={cn(
-          "fixed lg:sticky top-0 left-0 z-40 h-screen flex flex-col gradient-sidebar transition-all duration-300 ease-in-out",
-          sidebarOpen ? "w-[270px]" : "w-0 lg:w-[68px]",
+          "fixed lg:sticky top-0 left-0 z-40 h-screen flex flex-col gradient-sidebar transition-all duration-300 ease-in-out border-r border-sidebar-border/50",
+          sidebarOpen ? "w-[260px]" : "w-0 lg:w-[68px]",
           !sidebarOpen && "overflow-hidden lg:overflow-visible"
         )}
       >
         {/* Logo */}
         <div className="h-16 flex items-center px-4 gap-3 flex-shrink-0">
-          <div className="w-9 h-9 rounded-xl gradient-accent flex items-center justify-center flex-shrink-0 shadow-glow">
-            <GraduationCap className="w-5 h-5 text-primary-foreground" />
+          <div className="w-9 h-9 rounded-xl gradient-primary flex items-center justify-center flex-shrink-0 shadow-glow">
+            <Zap className="w-5 h-5 text-primary-foreground" />
           </div>
           {sidebarOpen && (
             <div className="min-w-0">
-              <span className="font-display font-bold text-base text-primary-foreground whitespace-nowrap block">
+              <span className="font-display font-extrabold text-base text-primary-foreground whitespace-nowrap block tracking-tight">
                 Makira School
               </span>
-              <span className="text-[10px] text-sidebar-foreground/50 block -mt-0.5">Sistema Académico</span>
+              <span className="text-[10px] text-sidebar-foreground/40 block -mt-0.5 font-medium">Sistema Académico</span>
             </div>
           )}
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 py-2 px-2 overflow-y-auto custom-scroll space-y-0.5">
-          {filteredGroups.map((group) => {
+        <nav className="flex-1 py-3 px-2 overflow-y-auto custom-scroll space-y-1">
+          {filteredGroups.map((group, gi) => {
             const isCollapsed = collapsedGroups.has(group.label);
             const hasActiveItem = group.items.some((item) => location.pathname === item.path);
 
             return (
-              <div key={group.label} className="mb-1">
-                {sidebarOpen ? (
+              <div key={group.label}>
+                {gi > 0 && !sidebarOpen && <div className="h-px bg-sidebar-border/50 mx-2 my-2" />}
+                {sidebarOpen && (
                   <button
                     onClick={() => toggleGroup(group.label)}
                     className={cn(
-                      "w-full flex items-center justify-between px-3 py-2 rounded-lg text-[11px] font-semibold uppercase tracking-wider transition-colors",
-                      hasActiveItem ? "text-sidebar-accent-foreground" : "text-sidebar-foreground/40 hover:text-sidebar-foreground/60"
+                      "w-full flex items-center justify-between px-3 py-2 rounded-lg text-[10px] font-bold uppercase tracking-[0.1em] transition-colors",
+                      hasActiveItem ? "text-sidebar-primary" : "text-sidebar-foreground/30 hover:text-sidebar-foreground/50"
                     )}
                   >
-                    <div className="flex items-center gap-2">
-                      <group.icon className="w-3.5 h-3.5" />
-                      <span>{group.label}</span>
-                    </div>
+                    <span>{group.label}</span>
                     <ChevronDown
                       className={cn(
                         "w-3 h-3 transition-transform duration-200",
@@ -162,8 +160,6 @@ export function AppSidebar() {
                       )}
                     />
                   </button>
-                ) : (
-                  <div className="h-px bg-sidebar-border mx-2 my-2" />
                 )}
 
                 {(!isCollapsed || !sidebarOpen) && (
@@ -179,21 +175,26 @@ export function AppSidebar() {
                           }}
                           title={!sidebarOpen ? item.label : undefined}
                           className={cn(
-                            "group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 relative",
+                            "group flex items-center gap-3 px-3 py-2 rounded-xl text-[13px] font-medium transition-all duration-200 relative",
                             active
-                              ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-glow"
-                              : "text-sidebar-foreground/60 hover:bg-sidebar-accent/40 hover:text-sidebar-foreground"
+                              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                              : "text-sidebar-foreground/55 hover:bg-sidebar-accent/30 hover:text-sidebar-foreground"
                           )}
                         >
                           {active && (
-                            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full bg-sidebar-primary" />
+                            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full gradient-primary" />
                           )}
-                          <item.icon className={cn("w-[18px] h-[18px] flex-shrink-0", active && "text-sidebar-primary")} />
+                          <item.icon className={cn("w-[18px] h-[18px] flex-shrink-0 transition-colors", active && "text-sidebar-primary")} />
                           {sidebarOpen && (
                             <>
                               <span className="whitespace-nowrap flex-1">{item.label}</span>
                               {item.badge && (
-                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-sidebar-primary text-sidebar-primary-foreground">
+                                <span className={cn(
+                                  "text-[9px] font-bold px-1.5 py-0.5 rounded-full",
+                                  item.badge === "IA"
+                                    ? "gradient-accent text-primary-foreground"
+                                    : "bg-sidebar-primary/20 text-sidebar-primary"
+                                )}>
                                   {item.badge}
                                 </span>
                               )}
@@ -211,14 +212,14 @@ export function AppSidebar() {
 
         {/* User card */}
         {sidebarOpen && (
-          <div className="mx-3 mb-2 p-3 rounded-xl bg-sidebar-accent/30 border border-sidebar-border">
+          <div className="mx-3 mb-2 p-3 rounded-xl bg-sidebar-accent/20 border border-sidebar-border/50">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg gradient-accent flex items-center justify-center text-primary-foreground text-xs font-bold flex-shrink-0">
+              <div className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center text-primary-foreground text-xs font-bold flex-shrink-0 shadow-glow">
                 M
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-sidebar-foreground truncate">Makira Admin</p>
-                <p className="text-[10px] text-sidebar-foreground/50 capitalize">{role === "manager" ? "Gestor" : role === "teacher" ? "Docente" : "Estudante"}</p>
+                <p className="text-[10px] text-sidebar-foreground/40 capitalize font-medium">{role === "manager" ? "Gestor" : role === "teacher" ? "Docente" : "Estudante"}</p>
               </div>
             </div>
           </div>
@@ -227,7 +228,7 @@ export function AppSidebar() {
         {/* Collapse toggle */}
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="hidden lg:flex items-center justify-center h-11 border-t border-sidebar-border text-sidebar-foreground/40 hover:text-sidebar-foreground transition-colors flex-shrink-0"
+          className="hidden lg:flex items-center justify-center h-11 border-t border-sidebar-border/50 text-sidebar-foreground/30 hover:text-sidebar-foreground/60 transition-colors flex-shrink-0"
         >
           {sidebarOpen ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
         </button>
