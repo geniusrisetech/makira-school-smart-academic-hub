@@ -22,6 +22,7 @@ import ReportsPage from "@/pages/ReportsPage";
 import SettingsPage from "@/pages/SettingsPage";
 import UserManagementPage from "@/pages/UserManagementPage";
 import AcademicCalendarPage from "@/pages/AcademicCalendarPage";
+import AuditPage from "@/pages/AuditPage";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -50,6 +51,7 @@ const App = () => (
           <Route path="/messages" element={<AppLayout><MessagesPage /></AppLayout>} />
           <Route path="/reports" element={<AppLayout><ReportsPage /></AppLayout>} />
           <Route path="/user-management" element={<AppLayout><UserManagementPage /></AppLayout>} />
+          <Route path="/audit" element={<AppLayout><AuditPage /></AppLayout>} />
           <Route path="/settings" element={<AppLayout><SettingsPage /></AppLayout>} />
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -10,7 +10,7 @@ const notifications = [
 ];
 
 const typeDot: Record<string, string> = {
-  info: "bg-info",
+  info: "bg-primary",
   success: "bg-success",
   warning: "bg-warning",
 };
@@ -35,7 +35,7 @@ export function TopBar() {
   }, []);
 
   return (
-    <header className="h-14 border-b border-border bg-card/50 glass flex items-center px-3 md:px-5 gap-2 sticky top-0 z-20">
+    <header className="h-14 border-b border-border bg-card/80 glass flex items-center px-3 md:px-5 gap-2 sticky top-0 z-20">
       <button
         onClick={() => setSidebarOpen(!sidebarOpen)}
         className="lg:hidden p-2 rounded-xl hover:bg-muted transition-colors text-muted-foreground"
@@ -44,11 +44,11 @@ export function TopBar() {
       </button>
 
       {/* Search */}
-      <div className={`flex-1 max-w-md hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl border transition-all duration-300 ${searchFocused ? 'border-primary/40 bg-card shadow-glow' : 'border-transparent bg-muted/60'}`}>
+      <div className={`flex-1 max-w-md hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl border transition-all duration-300 ${searchFocused ? 'border-primary/30 bg-card shadow-glow' : 'border-transparent bg-muted/50'}`}>
         <Search className="w-3.5 h-3.5 text-muted-foreground" />
         <input
           type="text"
-          placeholder="Pesquisar estudantes, cursos, notas..."
+          placeholder="Pesquisar..."
           onFocus={() => setSearchFocused(true)}
           onBlur={() => setSearchFocused(false)}
           className="bg-transparent outline-none text-sm flex-1 text-foreground placeholder:text-muted-foreground/60"
@@ -59,7 +59,7 @@ export function TopBar() {
       <div className="flex-1 sm:hidden" />
 
       {/* Role switcher */}
-      <div className="flex items-center bg-muted/60 rounded-xl p-0.5 border border-border/50">
+      <div className="hidden sm:flex items-center bg-muted/50 rounded-xl p-0.5 border border-border/50">
         {(["manager", "teacher", "student"] as const).map((r) => (
           <button
             key={r}
@@ -73,6 +73,19 @@ export function TopBar() {
             {r === "manager" ? "Gestor" : r === "teacher" ? "Docente" : "Estudante"}
           </button>
         ))}
+      </div>
+
+      {/* Mobile role switcher - compact */}
+      <div className="sm:hidden">
+        <select
+          value={role}
+          onChange={(e) => setRole(e.target.value as any)}
+          className="text-[11px] px-2 py-1.5 rounded-lg bg-muted/50 border border-border/50 text-foreground font-semibold"
+        >
+          <option value="manager">Gestor</option>
+          <option value="teacher">Docente</option>
+          <option value="student">Estudante</option>
+        </select>
       </div>
 
       <button
@@ -89,7 +102,7 @@ export function TopBar() {
           className="p-2 rounded-xl hover:bg-muted transition-all duration-200 text-muted-foreground hover:text-foreground relative"
         >
           <Bell className="w-4 h-4" />
-          <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-destructive ring-2 ring-card animate-pulse" />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary ring-2 ring-card" />
         </button>
 
         {showNotif && (
@@ -113,14 +126,13 @@ export function TopBar() {
             </div>
             <div className="p-2 border-t border-border">
               <button className="w-full text-xs text-primary font-semibold py-1.5 rounded-lg hover:bg-primary/5 transition-colors">
-                Ver todas as notificações
+                Ver todas
               </button>
             </div>
           </div>
         )}
       </div>
 
-      {/* Avatar */}
       <div className="w-8 h-8 rounded-xl gradient-primary flex items-center justify-center text-primary-foreground text-xs font-bold shadow-glow cursor-pointer hover:scale-105 transition-transform">
         M
       </div>
