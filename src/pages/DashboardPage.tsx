@@ -6,6 +6,8 @@ import {
   Calendar, Clock, CheckCircle, Star, ArrowUpRight, Sparkles,
   Zap, Target, Award, BarChart3, AlertTriangle, FileText, Activity
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar
