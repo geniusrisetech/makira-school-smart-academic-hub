@@ -116,7 +116,7 @@ export default function DashboardPage() {
       {role === "manager" && (
         <div className="grid grid-cols-4 gap-2 md:gap-3">
           {quickActions.map((a) => (
-            <button key={a.label} className="flex flex-col items-center gap-1.5 p-3 md:p-4 rounded-xl bg-card border border-border shadow-card hover:shadow-elevated hover:-translate-y-0.5 transition-all">
+            <button key={a.label} onClick={() => navigate(a.path)} className="flex flex-col items-center gap-1.5 p-3 md:p-4 rounded-xl bg-card border border-border shadow-card hover:shadow-elevated hover:-translate-y-0.5 transition-all">
               <div className="p-2 rounded-xl bg-primary/10">
                 <a.icon className="w-4 h-4 md:w-5 md:h-5 text-primary" />
               </div>
