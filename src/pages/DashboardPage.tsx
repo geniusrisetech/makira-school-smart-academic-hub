@@ -73,9 +73,9 @@ const eventTypeColor: Record<string, string> = {
 };
 
 const managerAlerts = [
-  { text: "12 propinas com mais de 30 dias de atraso", icon: AlertTriangle, severity: "high" },
-  { text: "3 estudantes sem turma alocada", icon: Users, severity: "medium" },
-  { text: "Falta definir calendário do 2º semestre", icon: Calendar, severity: "low" },
+  { text: "12 propinas com mais de 30 dias de atraso", icon: AlertTriangle, severity: "high", path: "/payments" },
+  { text: "3 estudantes sem turma alocada", icon: Users, severity: "medium", path: "/classes" },
+  { text: "Falta definir calendário do 2º semestre", icon: Calendar, severity: "low", path: "/academic-calendar" },
 ];
 
 const quickActions = [
