@@ -88,6 +88,7 @@ const quickActions = [
 export default function DashboardPage() {
   const { role } = useAppContext();
 
+  const navigate = useNavigate();
   const activities = role === "student" ? studentActivities : role === "teacher" ? teacherActivities : managerActivities;
   const greeting = new Date().getHours() < 12 ? "Bom dia" : new Date().getHours() < 18 ? "Boa tarde" : "Boa noite";
 
