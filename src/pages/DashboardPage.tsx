@@ -6,6 +6,8 @@ import {
   Calendar, Clock, CheckCircle, Star, ArrowUpRight, Sparkles,
   Zap, Target, Award, BarChart3, AlertTriangle, FileText, Activity
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, PieChart, Pie, Cell, BarChart, Bar
@@ -71,9 +73,9 @@ const eventTypeColor: Record<string, string> = {
 };
 
 const managerAlerts = [
-  { text: "12 propinas com mais de 30 dias de atraso", icon: AlertTriangle, severity: "high" },
-  { text: "3 estudantes sem turma alocada", icon: Users, severity: "medium" },
-  { text: "Falta definir calendário do 2º semestre", icon: Calendar, severity: "low" },
+  { text: "12 propinas com mais de 30 dias de atraso", icon: AlertTriangle, severity: "high", path: "/payments" },
+  { text: "3 estudantes sem turma alocada", icon: Users, severity: "medium", path: "/classes" },
+  { text: "Falta definir calendário do 2º semestre", icon: Calendar, severity: "low", path: "/academic-calendar" },
 ];
 
 const quickActions = [
@@ -86,6 +88,7 @@ const quickActions = [
 export default function DashboardPage() {
   const { role } = useAppContext();
 
+  const navigate = useNavigate();
   const activities = role === "student" ? studentActivities : role === "teacher" ? teacherActivities : managerActivities;
   const greeting = new Date().getHours() < 12 ? "Bom dia" : new Date().getHours() < 18 ? "Boa tarde" : "Boa noite";
 
@@ -113,7 +116,7 @@ export default function DashboardPage() {
       {role === "manager" && (
         <div className="grid grid-cols-4 gap-2 md:gap-3">
           {quickActions.map((a) => (
-            <button key={a.label} className="flex flex-col items-center gap-1.5 p-3 md:p-4 rounded-xl bg-card border border-border shadow-card hover:shadow-elevated hover:-translate-y-0.5 transition-all">
+            <button key={a.label} onClick={() => navigate(a.path)} className="flex flex-col items-center gap-1.5 p-3 md:p-4 rounded-xl bg-card border border-border shadow-card hover:shadow-elevated hover:-translate-y-0.5 transition-all">
               <div className="p-2 rounded-xl bg-primary/10">
                 <a.icon className="w-4 h-4 md:w-5 md:h-5 text-primary" />
               </div>
@@ -163,7 +166,7 @@ export default function DashboardPage() {
               <div key={i} className={`flex items-center gap-3 p-2.5 rounded-lg ${a.severity === 'high' ? 'bg-destructive/5 border border-destructive/10' : a.severity === 'medium' ? 'bg-warning/5 border border-warning/10' : 'bg-muted/50 border border-border'}`}>
                 <a.icon className={`w-4 h-4 ${a.severity === 'high' ? 'text-destructive' : a.severity === 'medium' ? 'text-warning' : 'text-muted-foreground'}`} />
                 <span className="text-sm text-foreground flex-1">{a.text}</span>
-                <button className="text-[10px] font-semibold text-primary hover:underline">Ver</button>
+                <button onClick={() => navigate(a.path)} className="text-[10px] font-semibold text-primary hover:underline">Ver</button>
               </div>
             ))}
           </div>
