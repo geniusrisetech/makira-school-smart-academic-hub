@@ -166,7 +166,7 @@ export default function DashboardPage() {
               <div key={i} className={`flex items-center gap-3 p-2.5 rounded-lg ${a.severity === 'high' ? 'bg-destructive/5 border border-destructive/10' : a.severity === 'medium' ? 'bg-warning/5 border border-warning/10' : 'bg-muted/50 border border-border'}`}>
                 <a.icon className={`w-4 h-4 ${a.severity === 'high' ? 'text-destructive' : a.severity === 'medium' ? 'text-warning' : 'text-muted-foreground'}`} />
                 <span className="text-sm text-foreground flex-1">{a.text}</span>
-                <button className="text-[10px] font-semibold text-primary hover:underline">Ver</button>
+                <button onClick={() => navigate(a.path)} className="text-[10px] font-semibold text-primary hover:underline">Ver</button>
               </div>
             ))}
           </div>
